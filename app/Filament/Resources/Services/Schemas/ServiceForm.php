@@ -24,6 +24,10 @@ class ServiceForm
                         Textarea::make('short_description')
                             ->label('Short Description')
                             ->rows(3),
+                        TextInput::make('overview_heading')
+                            ->label('Overview Heading')
+                            ->placeholder('e.g. How we verify Cashless and Reimbursement Claims')
+                            ->maxLength(255),
                         Textarea::make('overview')
                             ->label('Overview')
                             ->rows(4),
@@ -44,6 +48,10 @@ class ServiceForm
                 Section::make('Verification Scope & Process')
                     ->columnSpanFull()
                     ->schema([
+                        TextInput::make('highlights_heading')
+                            ->label('Verification Scope Heading')
+                            ->default('What we audit & validate')
+                            ->maxLength(255),
                         Repeater::make('highlights')
                             ->label('Highlights (What we audit & validate)')
                             ->simple(
@@ -53,6 +61,10 @@ class ServiceForm
                             ->addActionLabel('Add highlight')
                             ->defaultItems(1)
                             ->columnSpanFull(),
+                        TextInput::make('process_heading')
+                            ->label('Investigation Process Heading')
+                            ->default('Step-by-step investigation process')
+                            ->maxLength(255),
                         Repeater::make('process')
                             ->label('Investigation Process')
                             ->columns(2)

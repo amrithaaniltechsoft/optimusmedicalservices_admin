@@ -58,6 +58,11 @@ class NewsEventForm
                             ->addActionLabel('Add paragraph')
                             ->defaultItems(1)
                             ->columnSpanFull(),
+                        TextInput::make('key_takeaways_heading')
+                            ->label('Key Takeaways Heading')
+                            ->default('What this means for claims verification')
+                            ->maxLength(255)
+                            ->columnSpanFull(),
                         Repeater::make('key_takeaways')
                             ->label('Key Takeaways')
                             ->simple(

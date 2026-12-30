@@ -21,6 +21,7 @@ class NewsEvent extends Model
         'image',
         'excerpt',
         'paragraphs',
+        'key_takeaways_heading',
         'key_takeaways',
         'is_published',
         'meta_title',
