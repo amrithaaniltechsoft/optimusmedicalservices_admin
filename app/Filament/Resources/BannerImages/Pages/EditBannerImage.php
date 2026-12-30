@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\BannerImages\Pages;
 
 use App\Filament\Resources\BannerImages\BannerImageResource;
-use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditBannerImage extends EditRecord
@@ -12,8 +11,6 @@ class EditBannerImage extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [
-            DeleteAction::make(),
-        ];
+        return [];
     }
 }
