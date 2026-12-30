@@ -408,6 +408,15 @@ Route::post('/contact', function (Request $request) {
         ], 500);
     }
 
+    if (in_array((string) config('mail.default'), ['log', 'array'], true)) {
+        Log::error('Contact email not sent because MAIL_MAILER is set to ' . config('mail.default'));
+
+        return response()->json([
+            'ok' => false,
+            'error' => 'Mail transport is not enabled on the server yet (MAIL_MAILER is set to log).',
+        ], 500);
+    }
+
     $cleanName = preg_replace('/[\r\n]+/', ' ', $name) ?: 'Website Visitor';
     $subject = "New Contact Enquiry from {$cleanName}";
     $escapedName = e($name);
