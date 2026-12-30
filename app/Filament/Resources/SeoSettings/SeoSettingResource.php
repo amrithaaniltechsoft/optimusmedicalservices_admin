@@ -41,6 +41,11 @@ class SeoSettingResource extends Resource
         return SeoSettingsTable::configure($table);
     }
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
     public static function canDelete(Model $record): bool
     {
         return false;
