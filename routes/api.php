@@ -391,7 +391,7 @@ Route::post('/contact', function (Request $request) {
     $phone = trim((string) ($validated['phone'] ?? ''));
     $bodyMessage = trim((string) $validated['message']);
 
-    $configuredRecipient = trim((string) (config('mail.contact_to') ?? ''));
+    $configuredRecipient = trim((string) (config('mail.contact_to') ?: env('MAIL_CONTACT_TO', '') ?: ''));
     $cmsEmail = $configuredRecipient !== ''
         ? $configuredRecipient
         : trim((string) (ContactDetail::query()->latest('updated_at')->latest('id')->first()?->email ?? ''));
