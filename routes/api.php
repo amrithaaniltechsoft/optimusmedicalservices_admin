@@ -12,7 +12,12 @@ use App\Models\PageHero;
 use App\Models\SeoSetting;
 use App\Models\Service;
 use App\Models\TrustStrip;
+use Illuminate\Http\Request;
+use Illuminate\Mail\Message;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
 
 Route::get('/home-banner', function () {
     $banner = BannerImage::query()
@@ -361,6 +366,116 @@ Route::get('/services/{slug}', function (string $slug) use ($formatService) {
         'service' => $formatService($service, (int) $matchedIndex),
         'related' => $related,
     ]);
+});
+
+Route::post('/contact', function (Request $request) {
+    $validator = Validator::make($request->all(), [
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255'],
+        'phone' => ['nullable', 'string', 'max:50', 'regex:/^\d+$/'],
+        'message' => ['required', 'string', 'max:5000'],
+    ], [
+        'phone.regex' => 'Phone number must contain digits only.',
+    ]);
+
+    if ($validator->fails()) {
+        return response()->json([
+            'ok' => false,
+            'error' => $validator->errors()->first(),
+        ], 422);
+    }
+
+    $validated = $validator->validated();
+    $name = trim((string) $validated['name']);
+    $email = trim((string) $validated['email']);
+    $phone = trim((string) ($validated['phone'] ?? ''));
+    $bodyMessage = trim((string) $validated['message']);
+
+    $configuredRecipient = trim((string) (config('mail.contact_to') ?? ''));
+    $cmsEmail = $configuredRecipient !== ''
+        ? $configuredRecipient
+        : trim((string) (ContactDetail::query()->latest('updated_at')->latest('id')->first()?->email ?? ''));
+    $toEmail = $cmsEmail !== ''
+        ? $cmsEmail
+        : trim((string) (config('mail.from.address') ?: config('mail.mailers.smtp.username') ?: ''));
+
+    if ($toEmail === '') {
+        Log::error('Contact email recipient is not configured in Laravel mail config or Contact Details.');
+
+        return response()->json([
+            'ok' => false,
+            'error' => 'Mail service is not configured yet. Please contact us directly by email or phone.',
+        ], 500);
+    }
+
+    $cleanName = preg_replace('/[\r\n]+/', ' ', $name) ?: 'Website Visitor';
+    $subject = "New Contact Enquiry from {$cleanName}";
+    $escapedName = e($name);
+    $escapedEmail = e($email);
+    $escapedPhone = e($phone !== '' ? $phone : 'Not provided');
+    $escapedMessage = nl2br(e($bodyMessage));
+
+    $textBody = implode("\n", [
+        'New enquiry submitted on Optimus Medical Services website.',
+        '',
+        "Name: {$name}",
+        "Work Email: {$email}",
+        'Phone: ' . ($phone !== '' ? $phone : 'Not provided'),
+        '',
+        'Message:',
+        $bodyMessage,
+    ]);
+
+    $htmlBody = <<<HTML
+<div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px;">
+  <h2 style="margin-bottom: 16px; color: #0f172a;">New Contact Enquiry</h2>
+  <p style="margin: 0 0 16px; color: #475569;">
+    A visitor submitted the contact form on Optimus Medical Services.
+  </p>
+  <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+    <tr>
+      <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600; width: 140px;">Name</td>
+      <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">{$escapedName}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600;">Work Email</td>
+      <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">{$escapedEmail}</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600;">Phone Number</td>
+      <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">{$escapedPhone}</td>
+    </tr>
+  </table>
+  <div style="padding: 12px; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 6px;">
+    <div style="font-weight: 600; margin-bottom: 8px;">Verification Requirements</div>
+    <div>{$escapedMessage}</div>
+  </div>
+</div>
+HTML;
+
+    try {
+        Mail::send([], [], function (Message $mail) use ($toEmail, $email, $name, $subject, $htmlBody, $textBody): void {
+            $mail->to($toEmail)
+                ->replyTo($email, $name)
+                ->subject($subject)
+                ->html($htmlBody)
+                ->text($textBody);
+        });
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Thank you for your message. Our team will get back to you shortly.',
+        ]);
+    } catch (\Throwable $exception) {
+        Log::error('Failed to send contact enquiry email.', [
+            'message' => $exception->getMessage(),
+        ]);
+
+        return response()->json([
+            'ok' => false,
+            'error' => 'Unable to send your enquiry right now. Please try again later.',
+        ], 500);
+    }
 });
 
 Route::get('/page-heroes/{pageKey}', function (string $pageKey) {
