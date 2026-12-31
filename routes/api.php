@@ -374,6 +374,7 @@ Route::get('/services/{slug}', function (string $slug) use ($formatService) {
 
 Route::post('/contact', function (Request $request) {
     $validator = Validator::make($request->all(), [
+        'service' => ['nullable', 'string', 'max:255'],
         'name' => ['required', 'string', 'max:255'],
         'email' => ['required', 'email', 'max:255'],
         'phone' => ['nullable', 'string', 'max:50', 'regex:/^\d+$/'],
@@ -390,6 +391,7 @@ Route::post('/contact', function (Request $request) {
     }
 
     $validated = $validator->validated();
+    $serviceName = trim((string) ($validated['service'] ?? ''));
     $name = trim((string) $validated['name']);
     $email = trim((string) $validated['email']);
     $phone = trim((string) ($validated['phone'] ?? ''));
@@ -422,15 +424,21 @@ Route::post('/contact', function (Request $request) {
     }
 
     $cleanName = preg_replace('/[\r\n]+/', ' ', $name) ?: 'Website Visitor';
-    $subject = "New Contact Enquiry from {$cleanName}";
+    $cleanService = preg_replace('/[\r\n]+/', ' ', $serviceName);
+    $subject = $cleanService !== ''
+        ? "New Service Enquiry ({$cleanService}) from {$cleanName}"
+        : "New Contact Enquiry from {$cleanName}";
+    $escapedService = e($serviceName);
     $escapedName = e($name);
     $escapedEmail = e($email);
     $escapedPhone = e($phone !== '' ? $phone : 'Not provided');
     $escapedMessage = nl2br(e($bodyMessage));
 
+    $serviceTextLine = $serviceName !== '' ? ["Service: {$serviceName}"] : [];
     $textBody = implode("\n", [
         'New enquiry submitted on Optimus Medical Services website.',
         '',
+        ...$serviceTextLine,
         "Name: {$name}",
         "Work Email: {$email}",
         'Phone: ' . ($phone !== '' ? $phone : 'Not provided'),
@@ -439,6 +447,10 @@ Route::post('/contact', function (Request $request) {
         $bodyMessage,
     ]);
 
+    $serviceHtmlRow = $serviceName !== ''
+        ? "<tr><td style=\"padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600; width: 140px;\">Service</td><td style=\"padding: 8px 12px; border: 1px solid #e2e8f0;\">{$escapedService}</td></tr>"
+        : '';
+
     $htmlBody = <<<HTML
 <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111827; max-width: 600px;">
   <h2 style="margin-bottom: 16px; color: #0f172a;">New Contact Enquiry</h2>
@@ -446,6 +458,7 @@ Route::post('/contact', function (Request $request) {
     A visitor submitted the contact form on Optimus Medical Services.
   </p>
   <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+    {$serviceHtmlRow}
     <tr>
       <td style="padding: 8px 12px; border: 1px solid #e2e8f0; font-weight: 600; width: 140px;">Name</td>
       <td style="padding: 8px 12px; border: 1px solid #e2e8f0;">{$escapedName}</td>
