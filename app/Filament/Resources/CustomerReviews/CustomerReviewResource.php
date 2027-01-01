@@ -7,6 +7,7 @@ use App\Filament\Resources\CustomerReviews\Pages\EditCustomerReview;
 use App\Filament\Resources\CustomerReviews\Pages\ListCustomerReviews;
 use App\Filament\Resources\CustomerReviews\Schemas\CustomerReviewForm;
 use App\Filament\Resources\CustomerReviews\Tables\CustomerReviewsTable;
+use App\Filament\Resources\CustomerReviews\Widgets\ClientLogosWidget;
 use App\Models\CustomerReview;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -20,11 +21,11 @@ class CustomerReviewResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleLeftRight;
 
-    protected static ?string $navigationLabel = 'Customer Reviews';
+    protected static ?string $navigationLabel = 'Clients';
 
-    protected static ?string $modelLabel = 'Customer Review';
+    protected static ?string $modelLabel = 'Client';
 
-    protected static ?string $pluralModelLabel = 'Customer Reviews';
+    protected static ?string $pluralModelLabel = 'Clients';
 
     protected static ?string $recordTitleAttribute = 'person';
 
@@ -42,6 +43,13 @@ class CustomerReviewResource extends Resource
     {
         return [
             //
+        ];
+    }
+
+    public static function getWidgets(): array
+    {
+        return [
+            ClientLogosWidget::class,
         ];
     }
 

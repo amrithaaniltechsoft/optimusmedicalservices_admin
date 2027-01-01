@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\ClientLogo;
 use App\Models\CustomerReview;
 use App\Models\User;
 use Database\Seeders\CustomerReviewSeeder;
@@ -24,22 +25,49 @@ class CustomerReviewResourceTest extends TestCase
         $this->actingAs($user)
             ->get('/admin/customer-reviews')
             ->assertOk()
-            ->assertSee('Customer Reviews')
-            ->assertSee('Rajesh Nair')
-            ->assertSee('Star Health Insurance')
+            ->assertSee('Clients')
+            ->assertSee('Add Logo')
+            ->assertSee('Client Logos')
+            ->assertSee('Lakshmi Pillai')
+            ->assertSee('Cholamandalam MS')
             ->assertSee('Delete');
 
         $this->actingAs($user)
             ->get('/admin/customer-reviews/create')
             ->assertOk()
-            ->assertSee('Reviewer Name')
+            ->assertSee('Client Name')
             ->assertSee('Company / Organization')
             ->assertSee('Rating')
-            ->assertSee('Review Quote');
+            ->assertSee('Client Quote')
+            ->assertDontSee('Client Logo Image');
 
         $this->actingAs($user)
             ->get("/admin/customer-reviews/{$review->id}/edit")
             ->assertOk()
-            ->assertSee('Rajesh Nair');
+            ->assertSee('Rajesh Nair')
+            ->assertDontSee('Client Logo Image');
+
+        ClientLogo::create([
+            'name' => 'Star Health',
+            'image' => 'client-logos/star-health.png',
+        ]);
+
+        $this->getJson('/api/customer-reviews')
+            ->assertOk()
+            ->assertJsonStructure([
+                'reviews' => [
+                    '*' => ['id', 'person', 'company', 'rating', 'quote'],
+                ],
+            ]);
+
+        $this->getJson('/api/client-logos')
+            ->assertOk()
+            ->assertJsonCount(1, 'logos')
+            ->assertJsonPath('logos.0.name', 'Star Health')
+            ->assertJsonStructure([
+                'logos' => [
+                    '*' => ['id', 'name', 'image_url'],
+                ],
+            ]);
     }
 }

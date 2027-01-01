@@ -17,7 +17,7 @@ class CustomerReviewsTable
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('person')
-                    ->label('Reviewer')
+                    ->label('Client')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('company')
@@ -29,7 +29,7 @@ class CustomerReviewsTable
                     ->color('success')
                     ->sortable(),
                 TextColumn::make('quote')
-                    ->label('Review')
+                    ->label('Quote')
                     ->limit(60)
                     ->wrap()
                     ->searchable(),

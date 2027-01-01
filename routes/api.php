@@ -2,6 +2,7 @@
 
 use App\Models\AboutPillar;
 use App\Models\BannerImage;
+use App\Models\ClientLogo;
 use App\Models\CompanyScale;
 use App\Models\ContactBanner;
 use App\Models\ContactDetail;
@@ -246,6 +247,24 @@ Route::get('/customer-reviews', function () {
 
     return response()->json([
         'reviews' => $reviews,
+    ]);
+});
+
+Route::get('/client-logos', function () {
+    $logos = ClientLogo::query()
+        ->latest('id')
+        ->get(['id', 'name', 'image'])
+        ->map(fn (ClientLogo $logo): array => [
+            'id' => $logo->id,
+            'name' => $logo->name ?? '',
+            'image_url' => $logo->image_url,
+        ])
+        ->filter(fn (array $logo): bool => filled($logo['image_url']))
+        ->values()
+        ->all();
+
+    return response()->json([
+        'logos' => $logos,
     ]);
 });
 

@@ -53,11 +53,11 @@ class SeoSettingSeeder extends Seeder
             ],
             [
                 'page_key' => 'customer-reviews',
-                'page_name' => 'Customer Reviews',
-                'meta_title' => 'Customer Reviews',
+                'page_name' => 'Clients',
+                'meta_title' => 'Clients',
                 'meta_description' => 'Hear from insurance partners and TPAs who trust Optimus Medical Services for medical claims verification.',
-                'meta_keywords' => 'Optimus Medical Services Reviews, Insurance Partner Testimonials, TPA Feedback',
-                'canonical_url' => '/customer-reviews',
+                'meta_keywords' => 'Optimus Medical Services Clients, Insurance Partner Testimonials, TPA Feedback',
+                'canonical_url' => '/clients',
                 'robots' => 'index, follow',
             ],
             [

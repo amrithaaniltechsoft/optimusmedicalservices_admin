@@ -14,12 +14,12 @@ class CustomerReviewForm
     {
         return $schema
             ->components([
-                Section::make('Review Details')
+                Section::make('Client Details')
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
                         TextInput::make('person')
-                            ->label('Reviewer Name')
+                            ->label('Client Name')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('company')
@@ -38,7 +38,7 @@ class CustomerReviewForm
                             ->default(5)
                             ->required(),
                         Textarea::make('quote')
-                            ->label('Review Quote')
+                            ->label('Client Quote')
                             ->rows(4)
                             ->required()
                             ->columnSpanFull(),

@@ -39,7 +39,7 @@ class PageHeroSeeder extends Seeder
             ],
             [
                 'page_key' => 'customer-reviews',
-                'page_name' => 'Customer Reviews',
+                'page_name' => 'Clients',
                 'eyebrow' => 'Client experiences',
                 'title' => 'Hear from those who trust us.',
                 'description' => 'Discover how Optimus Medical Insurance Investigation Services has delivered reliability, accuracy, and peace of mind to our valued clients.',
