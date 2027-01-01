@@ -275,6 +275,7 @@ $formatNewsEvent = static fn (NewsEvent $article): array => [
     'category' => $article->category ?? '',
     'date' => $article->published_date?->format('d M Y') ?? '',
     'image_url' => $article->image_url,
+    'gallery_images' => $article->gallery_image_urls,
     'excerpt' => $article->excerpt ?? '',
     'paragraphs' => array_values(array_filter($article->paragraphs ?? [])),
     'key_takeaways_heading' => $article->key_takeaways_heading ?: 'What this means for claims verification',

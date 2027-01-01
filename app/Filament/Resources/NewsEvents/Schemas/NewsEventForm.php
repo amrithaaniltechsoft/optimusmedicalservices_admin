@@ -4,7 +4,7 @@ namespace App\Filament\Resources\NewsEvents\Schemas;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Components\Section;
@@ -29,8 +29,8 @@ class NewsEventForm
                         DatePicker::make('published_date')
                             ->label('Date')
                             ->displayFormat('d M Y'),
-                        Textarea::make('excerpt')
-                            ->rows(3)
+                        RichEditor::make('excerpt')
+                            ->disableToolbarButtons(['attachFiles'])
                             ->columnSpanFull(),
                     ]),
 
@@ -46,31 +46,19 @@ class NewsEventForm
                             ->columnSpanFull(),
                     ]),
 
-                Section::make('Content & Key Takeaways')
+                Section::make('More Images')
                     ->columnSpanFull()
                     ->schema([
-                        Repeater::make('paragraphs')
-                            ->simple(
-                                Textarea::make('paragraph')
-                                    ->rows(3)
-                                    ->required(),
-                            )
-                            ->addActionLabel('Add paragraph')
-                            ->defaultItems(1)
-                            ->columnSpanFull(),
-                        TextInput::make('key_takeaways_heading')
-                            ->label('Key Takeaways Heading')
-                            ->default('What this means for claims verification')
-                            ->maxLength(255)
-                            ->columnSpanFull(),
-                        Repeater::make('key_takeaways')
-                            ->label('Key Takeaways')
-                            ->simple(
-                                TextInput::make('takeaway')
-                                    ->required(),
-                            )
-                            ->addActionLabel('Add key takeaway')
-                            ->defaultItems(1)
+                        FileUpload::make('gallery_images')
+                            ->label('Additional Images')
+                            ->image()
+                            ->multiple()
+                            ->reorderable()
+                            ->appendFiles()
+                            ->imageEditor()
+                            ->disk('public')
+                            ->directory('news-events/gallery')
+                            ->visibility('public')
                             ->columnSpanFull(),
                     ]),
 

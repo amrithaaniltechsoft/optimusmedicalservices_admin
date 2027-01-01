@@ -16,8 +16,8 @@ class ServiceResourceTest extends TestCase
     {
         $this->seed(ServiceSeeder::class);
 
-        $this->assertDatabaseCount('services', 6);
-        $service = Service::where('slug', 'cashless-and-reimbursement-claims')->firstOrFail();
+        $this->assertDatabaseCount('services', 3);
+        $service = Service::where('slug', 'insurance-and-claims-management')->firstOrFail();
 
         $user = User::factory()->create();
 
@@ -25,7 +25,9 @@ class ServiceResourceTest extends TestCase
             ->get('/admin/services')
             ->assertOk()
             ->assertSee('Services')
-            ->assertSee('Cashless and Reimbursement Claims')
+            ->assertSee('Insurance &amp; Claims Management', false)
+            ->assertSee('Data Analytics &amp; Fraud Investigation', false)
+            ->assertSee('Specialised Investigation &amp; Quality Assurance', false)
             ->assertSee('/storage/services/service-default.png')
             ->assertSee('Delete');
 

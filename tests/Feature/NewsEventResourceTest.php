@@ -6,6 +6,7 @@ use App\Models\NewsEvent;
 use App\Models\User;
 use Database\Seeders\NewsEventSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class NewsEventResourceTest extends TestCase
@@ -35,11 +36,17 @@ class NewsEventResourceTest extends TestCase
             ->assertDontSee('Or Image URL')
             ->assertDontSee('Published')
             ->assertDontSee('data.slug')
+            ->assertDontSee('Content &amp; Key Takeaways', false)
+            ->assertSee('More Images')
+            ->assertSee('Additional Images')
             ->assertSee('Meta Title')
             ->assertSee('Meta Description')
             ->assertSee('Meta Keywords');
 
-        $created = NewsEvent::create(['title' => 'New Medical Event']);
+        $created = NewsEvent::create([
+            'title' => 'New Medical Event',
+            'gallery_images' => ['news-events/gallery/sample-1.jpg', 'news-events/gallery/sample-2.jpg'],
+        ]);
         $this->assertSame('new-medical-event', $created->slug);
 
         $duplicate = NewsEvent::create(['title' => 'New Medical Event']);
@@ -48,6 +55,15 @@ class NewsEventResourceTest extends TestCase
         $this->actingAs($user)
             ->get("/admin/news-events/{$article->id}/edit")
             ->assertOk()
-            ->assertSee($article->title);
+            ->assertSee($article->title)
+            ->assertSee('fi-fo-rich-editor')
+            ->assertDontSee('Content &amp; Key Takeaways', false)
+            ->assertSee('More Images')
+            ->assertSee('Additional Images');
+
+        $this->getJson("/api/news-events/{$created->slug}")
+            ->assertOk()
+            ->assertJsonCount(2, 'article.gallery_images')
+            ->assertJsonPath('article.gallery_images.0', Storage::disk('public')->url('news-events/gallery/sample-1.jpg'));
     }
 }
