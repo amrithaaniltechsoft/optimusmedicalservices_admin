@@ -17,6 +17,8 @@ class ContactDetail extends Model
         'address',
         'phone',
         'phone_href',
+        'phone_2',
+        'phone_2_href',
         'email',
         'office_image',
         'office_image_alt',

@@ -16,28 +16,20 @@ class CompanyScaleForm
             ->components([
                 Section::make('Section Content')
                     ->description('Text displayed in the "Scaling up with purpose and vision." section.')
-                    ->columns(2)
                     ->columnSpanFull()
                     ->schema([
                         TextInput::make('eyebrow')
                             ->label('Section Eyebrow')
                             ->required()
                             ->maxLength(255),
-                        TextInput::make('button_label')
-                            ->label('Button Text')
-                            ->default('Learn more about us')
-                            ->required()
-                            ->maxLength(100),
                         TextInput::make('title')
                             ->label('Heading')
                             ->required()
-                            ->maxLength(255)
-                            ->columnSpanFull(),
+                            ->maxLength(255),
                         Textarea::make('description')
                             ->label('Description')
                             ->rows(4)
-                            ->required()
-                            ->columnSpanFull(),
+                            ->required(),
                     ]),
 
                 Section::make('Key Statistics')

@@ -194,6 +194,8 @@ Route::get('/contact-details', function () {
             'address' => $detail->address,
             'phone' => $detail->phone,
             'phone_href' => $detail->phone_href,
+            'phone_2' => $detail->phone_2,
+            'phone_2_href' => $detail->phone_2_href,
             'email' => $detail->email,
             'office_image_url' => $detail->office_image_url,
             'office_image_alt' => $detail->office_image_alt,

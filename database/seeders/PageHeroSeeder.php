@@ -33,7 +33,7 @@ class PageHeroSeeder extends Seeder
                 'page_key' => 'news-and-updates',
                 'page_name' => 'News & Updates',
                 'eyebrow' => 'Knowledge and insights',
-                'title' => 'News & Updates.',
+                'title' => 'News & Achievements',
                 'description' => 'Perspectives on medical claims, insurance investigation, and the evolving healthcare landscape.',
                 'image' => 'hero/news-hero.jpg',
             ],

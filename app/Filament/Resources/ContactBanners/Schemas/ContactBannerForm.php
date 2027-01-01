@@ -15,7 +15,7 @@ class ContactBannerForm
         return $schema
             ->components([
                 Section::make('Conversation Banner Content')
-                    ->description('Text and call-to-action button for the "Let\'s start a conversation" section.')
+                    ->description('Text for the "Let\'s start a conversation" section.')
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
@@ -32,14 +32,6 @@ class ContactBannerForm
                             ->rows(3)
                             ->required()
                             ->columnSpanFull(),
-                        TextInput::make('button_label')
-                            ->label('Button Label')
-                            ->required()
-                            ->maxLength(100),
-                        TextInput::make('button_href')
-                            ->label('Button Link (URL or tel:)')
-                            ->required()
-                            ->maxLength(255),
                     ]),
 
                 Section::make('Banner Image')

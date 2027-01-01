@@ -51,6 +51,12 @@ class ContactDetailForm
                             ->label('Phone Link (e.g. tel:07559904333)')
                             ->required()
                             ->maxLength(255),
+                        TextInput::make('phone_2')
+                            ->label('Secondary Phone Display Text')
+                            ->maxLength(255),
+                        TextInput::make('phone_2_href')
+                            ->label('Secondary Phone Link (e.g. tel:07559904333)')
+                            ->maxLength(255),
                         TextInput::make('email')
                             ->label('Enquiries Email')
                             ->email()
