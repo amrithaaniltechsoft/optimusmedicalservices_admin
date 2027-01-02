@@ -20,11 +20,11 @@ class NewsEventResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
 
-    protected static ?string $navigationLabel = 'News & Events';
+    protected static ?string $navigationLabel = 'News & Achievements';
 
-    protected static ?string $modelLabel = 'News & Event';
+    protected static ?string $modelLabel = 'News & Achievement';
 
-    protected static ?string $pluralModelLabel = 'News & Events';
+    protected static ?string $pluralModelLabel = 'News & Achievements';
 
     protected static ?string $recordTitleAttribute = 'title';
 

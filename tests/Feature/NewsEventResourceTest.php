@@ -25,7 +25,7 @@ class NewsEventResourceTest extends TestCase
         $this->actingAs($user)
             ->get('/admin/news-events')
             ->assertOk()
-            ->assertSee('News &amp; Events', false)
+            ->assertSee('News &amp; Achievements', false)
             ->assertSee('Building Transparent Partnerships')
             ->assertSee('/storage/news-events/personal-accident.jpg')
             ->assertSee('Delete');
